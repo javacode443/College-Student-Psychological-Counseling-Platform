@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.XinlipingjiaDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.XinlipingjiaEntity" id="xinlipingjiaMap">
+        <result property="zixunbianhao" column="zixunbianhao"/>
+        <result property="xuehao" column="xuehao"/>
+        <result property="xueshengxingming" column="xueshengxingming"/>
+        <result property="lianxifangshi" column="lianxifangshi"/>
+        <result property="xinlipingjia" column="xinlipingjia"/>
+        <result property="crossuserid" column="crossuserid"/>
+        <result property="crossrefid" column="crossrefid"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.XinlipingjiaView" >
+
+		SELECT  xinlipingjia.* FROM xinlipingjia  xinlipingjia 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.XinlipingjiaView" >
+		SELECT * FROM xinlipingjia  xinlipingjia <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+    <select id="selectValue" resultType="map" >
+        SELECT ${params.xColumn}, ROUND(sum(${params.yColumn}),1) total FROM xinlipingjia
+        <where> 1=1 ${ew.sqlSegment}</where>
+        group by ${params.xColumn}
+        limit 10
+    </select>
+
+    <select id="selectTimeStatValue" resultType="map" >
+        <if test = 'params.timeStatType == "日"'>
+                SELECT DATE_FORMAT(${params.xColumn},'%Y-%m-%d') ${params.xColumn}, sum(${params.yColumn}) total FROM xinlipingjia
+                <where> 1=1 ${ew.sqlSegment}</where>
+                group by DATE_FORMAT(${params.xColumn},'%Y-%m-%d')
+        </if>
+        <if test = 'params.timeStatType == "月"'>
+                SELECT DATE_FORMAT(${params.xColumn},'%Y-%m') ${params.xColumn}, sum(${params.yColumn}) total FROM xinlipingjia
+                <where> 1=1 ${ew.sqlSegment}</where>
+                group by DATE_FORMAT(${params.xColumn},'%Y-%m')
+        </if>
+        <if test = 'params.timeStatType == "年"'>
+                SELECT DATE_FORMAT(${params.xColumn},'%Y') ${params.xColumn}, sum(${params.yColumn}) total FROM xinlipingjia
+                <where> 1=1 ${ew.sqlSegment}</where>
+                group by DATE_FORMAT(${params.xColumn},'%Y')
+        </if>
+    </select>
+
+    <select id="selectGroup" resultType="map" >
+        SELECT ${params.column} , count(1) total FROM xinlipingjia
+        <where> 1=1 ${ew.sqlSegment}</where>
+        group by ${params.column}
+        limit 10
+    </select>
+
+
+    <select id="xinlipingjiaTypeStat" resultType="map" >
+        SELECT '健康状态' as xinlipingjia,case when t.健康状态 is null then 0 else t.健康状态 end total
+        from
+        (select
+        sum(case when xinlipingjia in ('健康状态') then 1 else 0 end) as 健康状态,        sum(case when xinlipingjia in ('不良状态') then 1 else 0 end) as 不良状态,        sum(case when xinlipingjia in ('心理障碍') then 1 else 0 end) as 心理障碍,        sum(case when xinlipingjia in ('心理疾病') then 1 else 0 end) as 心理疾病        from xinlipingjia
+        <where> 1=1 ${ew.sqlSegment}</where>
+        ) t
+        union all
+        SELECT '不良状态' as xinlipingjia,case when t.不良状态 is null then 0 else t.不良状态 end total
+        from
+        (select
+        sum(case when xinlipingjia in ('健康状态') then 1 else 0 end) as 健康状态,        sum(case when xinlipingjia in ('不良状态') then 1 else 0 end) as 不良状态,        sum(case when xinlipingjia in ('心理障碍') then 1 else 0 end) as 心理障碍,        sum(case when xinlipingjia in ('心理疾病') then 1 else 0 end) as 心理疾病        from xinlipingjia
+        <where> 1=1 ${ew.sqlSegment}</where>
+        ) t
+        union all
+        SELECT '心理障碍' as xinlipingjia,case when t.心理障碍 is null then 0 else t.心理障碍 end total
+        from
+        (select
+        sum(case when xinlipingjia in ('健康状态') then 1 else 0 end) as 健康状态,        sum(case when xinlipingjia in ('不良状态') then 1 else 0 end) as 不良状态,        sum(case when xinlipingjia in ('心理障碍') then 1 else 0 end) as 心理障碍,        sum(case when xinlipingjia in ('心理疾病') then 1 else 0 end) as 心理疾病        from xinlipingjia
+        <where> 1=1 ${ew.sqlSegment}</where>
+        ) t
+        union all
+        SELECT '心理疾病' as xinlipingjia,case when t.心理疾病 is null then 0 else t.心理疾病 end total
+        from
+        (select
+        sum(case when xinlipingjia in ('健康状态') then 1 else 0 end) as 健康状态,        sum(case when xinlipingjia in ('不良状态') then 1 else 0 end) as 不良状态,        sum(case when xinlipingjia in ('心理障碍') then 1 else 0 end) as 心理障碍,        sum(case when xinlipingjia in ('心理疾病') then 1 else 0 end) as 心理疾病        from xinlipingjia
+        <where> 1=1 ${ew.sqlSegment}</where>
+        ) t
+    </select>
+
+</mapper>

@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.cl.dao.CeshihuidaDao">
+
+	<!-- 可根据自己的需求，是否要使用 -->
+    <resultMap type="com.cl.entity.CeshihuidaEntity" id="ceshihuidaMap">
+        <result property="ceshimingcheng" column="ceshimingcheng"/>
+        <result property="wentiyi" column="wentiyi"/>
+        <result property="huidayi" column="huidayi"/>
+        <result property="wentier" column="wentier"/>
+        <result property="huidaer" column="huidaer"/>
+        <result property="wentisan" column="wentisan"/>
+        <result property="huidasan" column="huidasan"/>
+        <result property="wentisi" column="wentisi"/>
+        <result property="huidasi" column="huidasi"/>
+        <result property="wentiwu" column="wentiwu"/>
+        <result property="huidawu" column="huidawu"/>
+        <result property="xuehao" column="xuehao"/>
+        <result property="xueshengxingming" column="xueshengxingming"/>
+        <result property="ceshishijian" column="ceshishijian"/>
+        <result property="crossuserid" column="crossuserid"/>
+        <result property="crossrefid" column="crossrefid"/>
+    </resultMap>
+
+    <select id="selectListView"
+		resultType="com.cl.entity.view.CeshihuidaView" >
+
+		SELECT  ceshihuida.* FROM ceshihuida  ceshihuida 	        
+        <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+	<select id="selectView"
+		resultType="com.cl.entity.view.CeshihuidaView" >
+		SELECT * FROM ceshihuida  ceshihuida <where> 1=1 ${ew.sqlSegment}</where>
+	</select>
+	
+
+</mapper>
